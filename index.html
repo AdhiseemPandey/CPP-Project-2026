@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C++ Chess Game | Interactive WebAssembly Chess Engine</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>♟ C++ Chess Engine ♟</h1>
+                <p class="tagline">Powered by WebAssembly & C++</p>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="game-area">
+            <!-- Game Status Panel -->
+            <div class="status-panel">
+                <div class="status-item">
+                    <span class="status-label">Current Turn</span>
+                    <span id="currentTurn" class="status-value">White</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Moves</span>
+                    <span id="moveCount" class="status-value">0</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Status</span>
+                    <span id="statusMessage" class="status-value">Game Started</span>
+                </div>
+            </div>
+
+            <!-- Board Section -->
+            <div class="board-section">
+                <!-- Captured Pieces -->
+                <div class="captured-pieces black-captured">
+                    <div class="captured-label">White Captured</div>
+                    <div id="whiteCaptured" class="pieces-container"></div>
+                </div>
+
+                <!-- Chessboard -->
+                <div id="chessboard" class="chessboard"></div>
+
+                <!-- Captured Pieces -->
+                <div class="captured-pieces white-captured">
+                    <div class="captured-label">Black Captured</div>
+                    <div id="blackCaptured" class="pieces-container"></div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <button id="resetButton" class="btn btn-primary">♻ New Game</button>
+                <button id="undoButton" class="btn btn-secondary" disabled>↶ Undo</button>
+                <button id="pauseButton" class="btn btn-secondary">⏸ Pause</button>
+            </div>
+
+            <!-- Board Themes -->
+            <div class="theme-selector">
+                <span class="theme-label">Board Theme:</span>
+                <div class="theme-buttons">
+                    <button class="theme-btn" data-theme="classic" title="Classic">
+                        <span class="theme-preview classic"></span>
+                    </button>
+                    <button class="theme-btn" data-theme="blue" title="Blue">
+                        <span class="theme-preview blue"></span>
+                    </button>
+                    <button class="theme-btn" data-theme="green" title="Green">
+                        <span class="theme-preview green"></span>
+                    </button>
+                    <button class="theme-btn" data-theme="dark" title="Dark">
+                        <span class="theme-preview dark"></span>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Info Panel -->
+        <section class="info-panel">
+            <div class="info-header">
+                <h2>About This Game</h2>
+            </div>
+            <div class="info-content">
+                <p>A high-performance chess game built entirely in <strong>C++</strong> and compiled to <strong>WebAssembly</strong> for near-native execution in your browser.</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>High Performance</h3>
+                        <p>C++ engine compiled to WASM for blazing-fast move generation</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">♛</div>
+                        <h3>Full Chess Rules</h3>
+                        <p>Complete implementation of all standard chess rules</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">✓</div>
+                        <h3>Legal Moves</h3>
+                        <p>Real-time move validation and check detection</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎮</div>
+                        <h3>Interactive UI</h3>
+                        <p>Clean, responsive interface with visual feedback</p>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 24px; color: #2c3e50;">Game Features</h3>
+                <ul class="feature-list">
+                    <li>Move generation and validation for all pieces</li>
+                    <li>Check and checkmate detection</li>
+                    <li>Pawn promotion (automatic to Queen)</li>
+                    <li>En passant capture support</li>
+                    <li>Castling with proper validation</li>
+                    <li>Move highlighting and visual feedback</li>
+                    <li>Piece capture tracking</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with C++, WebAssembly, and JavaScript • By Adhiseem Pandey</p>
+        </footer>
+    </div>
+
+    <script type="module" src="chess-fallback.js"></script>
+    <script type="module" src="game.js"></script>
+</body>
+</html>

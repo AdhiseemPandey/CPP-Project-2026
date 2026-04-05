@@ -1,0 +1,24 @@
+{
+  "name": "cpp-chess-game",
+  "version": "1.0.0",
+  "description": "A chess game built with C++ and WebAssembly",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "compile-wasm": "node -e \"require('child_process').execSync(process.platform === 'win32' ? 'build.bat' : 'chmod +x build.sh && ./build.sh', {stdio: 'inherit'});\""
+  },
+  "keywords": [
+    "chess",
+    "cpp",
+    "webassembly",
+    "wasm",
+    "game"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^8.0.3"
+  }
+}
