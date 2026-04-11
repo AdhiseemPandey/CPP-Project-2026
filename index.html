@@ -3,25 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>C++ Chess Game | Interactive WebAssembly Chess Engine</title>
+    <title>C++ Chess & Checkers | WebAssembly Game Hub</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="background-animation"></div>
-    
     <div class="container">
-        <!-- Header -->
         <header class="header">
             <div class="header-content">
-                <h1>♟ C++ Chess Engine ♟</h1>
-                <p class="tagline">Powered by WebAssembly & C++</p>
+                <h1>? C++ Chess & Checkers ?</h1>
+                <p class="tagline">Pure C++ core logic, compiled to WebAssembly for browser play.</p>
             </div>
         </header>
 
-        <!-- Main Game Area -->
         <main class="game-area">
-            <!-- Game Status Panel -->
             <div class="status-panel">
+                <div class="status-item">
+                    <span class="status-label">Game Mode</span>
+                    <span id="gameModeLabel" class="status-value">Chess</span>
+                </div>
                 <div class="status-item">
                     <span class="status-label">Current Turn</span>
                     <span id="currentTurn" class="status-value">White</span>
@@ -32,106 +32,88 @@
                 </div>
                 <div class="status-item">
                     <span class="status-label">Status</span>
-                    <span id="statusMessage" class="status-value">Game Started</span>
+                    <span id="statusMessage" class="status-value">Ready</span>
                 </div>
             </div>
 
-            <!-- Board Section -->
+            <div class="game-settings">
+                <div class="settings-row">
+                    <label for="modeSelect">Select Game</label>
+                    <select id="modeSelect">
+                        <option value="Chess">Chess</option>
+                        <option value="Checkers">Checkers</option>
+                    </select>
+                </div>
+                <div class="settings-row">
+                    <label for="hintDepth">AI Hint Depth</label>
+                    <select id="hintDepth">
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                    </select>
+                </div>
+            </div>
+
             <div class="board-section">
-                <!-- Captured Pieces -->
                 <div class="captured-pieces black-captured">
-                    <div class="captured-label">White Captured</div>
+                    <div class="captured-label">Captured by White</div>
                     <div id="whiteCaptured" class="pieces-container"></div>
                 </div>
 
-                <!-- Chessboard -->
-                <div id="chessboard" class="chessboard"></div>
+                <div class="board-shell">
+                    <div id="chessboard" class="chessboard theme-classic"></div>
+                </div>
 
-                <!-- Captured Pieces -->
                 <div class="captured-pieces white-captured">
-                    <div class="captured-label">Black Captured</div>
+                    <div class="captured-label">Captured by Black</div>
                     <div id="blackCaptured" class="pieces-container"></div>
                 </div>
             </div>
 
-            <!-- Controls -->
             <div class="controls">
-                <button id="resetButton" class="btn btn-primary">♻ New Game</button>
-                <button id="undoButton" class="btn btn-secondary" disabled>↶ Undo</button>
-                <button id="pauseButton" class="btn btn-secondary">⏸ Pause</button>
+                <button id="resetButton" class="btn btn-primary">? New Game</button>
+                <button id="undoButton" class="btn btn-secondary" disabled>? Undo</button>
+                <button id="replayButton" class="btn btn-secondary" disabled>? Replay</button>
+                <button id="hintButton" class="btn btn-secondary">?? Hint</button>
             </div>
 
-            <!-- Board Themes -->
+            <div class="history-panel">
+                <h2>Move History</h2>
+                <ol id="historyList"></ol>
+            </div>
+
             <div class="theme-selector">
                 <span class="theme-label">Board Theme:</span>
                 <div class="theme-buttons">
-                    <button class="theme-btn" data-theme="classic" title="Classic">
-                        <span class="theme-preview classic"></span>
-                    </button>
-                    <button class="theme-btn" data-theme="blue" title="Blue">
-                        <span class="theme-preview blue"></span>
-                    </button>
-                    <button class="theme-btn" data-theme="green" title="Green">
-                        <span class="theme-preview green"></span>
-                    </button>
-                    <button class="theme-btn" data-theme="dark" title="Dark">
-                        <span class="theme-preview dark"></span>
-                    </button>
+                    <button class="theme-btn active" data-theme="classic" title="Classic"><span class="theme-preview classic"></span></button>
+                    <button class="theme-btn" data-theme="blue" title="Blue"><span class="theme-preview blue"></span></button>
+                    <button class="theme-btn" data-theme="green" title="Green"><span class="theme-preview green"></span></button>
+                    <button class="theme-btn" data-theme="dark" title="Dark"><span class="theme-preview dark"></span></button>
                 </div>
             </div>
         </main>
 
-        <!-- Info Panel -->
         <section class="info-panel">
             <div class="info-header">
-                <h2>About This Game</h2>
+                <h2>About the Project</h2>
             </div>
             <div class="info-content">
-                <p>A high-performance chess game built entirely in <strong>C++</strong> and compiled to <strong>WebAssembly</strong> for near-native execution in your browser.</p>
-                
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon">⚡</div>
-                        <h3>High Performance</h3>
-                        <p>C++ engine compiled to WASM for blazing-fast move generation</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">♛</div>
-                        <h3>Full Chess Rules</h3>
-                        <p>Complete implementation of all standard chess rules</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">✓</div>
-                        <h3>Legal Moves</h3>
-                        <p>Real-time move validation and check detection</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🎮</div>
-                        <h3>Interactive UI</h3>
-                        <p>Clean, responsive interface with visual feedback</p>
-                    </div>
-                </div>
-
-                <h3 style="margin-top: 24px; color: #2c3e50;">Game Features</h3>
+                <p>A unified browser game engine for <strong>Chess</strong> and <strong>Checkers</strong>, implemented in modern C++ and compiled to WebAssembly.</p>
                 <ul class="feature-list">
-                    <li>Move generation and validation for all pieces</li>
-                    <li>Check and checkmate detection</li>
-                    <li>Pawn promotion (automatic to Queen)</li>
-                    <li>En passant capture support</li>
-                    <li>Castling with proper validation</li>
-                    <li>Move highlighting and visual feedback</li>
-                    <li>Piece capture tracking</li>
+                    <li>Shared board framework with separate Chess and Checkers controllers</li>
+                    <li>Full Chess rules: castling, en passant, promotion, check and checkmate</li>
+                    <li>Checkers rules: valid jumps, multiple captures, king promotion</li>
+                    <li>Move history, replay support, undo, and AI hints</li>
+                    <li>Multiple visual board themes with minimal JavaScript UI binding</li>
                 </ul>
             </div>
         </section>
 
-        <!-- Footer -->
         <footer class="footer">
-            <p>Built with C++, WebAssembly, and JavaScript • By Adhiseem Pandey</p>
+            <p>Built with <strong>C++</strong>, <strong>WebAssembly</strong>, and browser-native HTML/CSS.</p>
         </footer>
     </div>
 
-    <script type="module" src="chess-fallback.js"></script>
-    <script type="module" src="game.js"></script>
+    <script src="/chess.js" defer></script>
+    <script type="module" src="/game.js" defer></script>
 </body>
 </html>

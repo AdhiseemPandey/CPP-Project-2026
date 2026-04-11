@@ -1,0 +1,13 @@
+node_modules
+dist
+.git
+.gitignore
+.env* 
+npm-debug.log
+build.sh
+build.bat
+emsdk/
+*.wasm
+README.md
+.md
+.DS_Store

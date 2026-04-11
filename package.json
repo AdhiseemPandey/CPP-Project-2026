@@ -4,9 +4,9 @@
   "description": "A chess game built with C++ and WebAssembly",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --host",
     "build": "vite build",
-    "preview": "vite preview",
+    "preview": "vite preview --host",
     "compile-wasm": "node -e \"require('child_process').execSync(process.platform === 'win32' ? 'build.bat' : 'chmod +x build.sh && ./build.sh', {stdio: 'inherit'});\""
   },
   "keywords": [
