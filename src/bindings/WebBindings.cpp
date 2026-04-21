@@ -2,6 +2,8 @@
 #include "../core/GameController.h"
 #include "../core/ChessController.h"
 #include "../core/CheckersController.h"
+#include "../core/ChineseCheckersController.h"
+#include "../core/ChineseCheckers4PController.h"
 #include "../ai/MinimaxAI.h"
 
 using namespace emscripten;
@@ -12,6 +14,10 @@ public:
     GameInstance(int mode) {
         if (mode == static_cast<int>(GameMode::Checkers)) {
             controller = std::make_unique<CheckersController>();
+        } else if (mode == static_cast<int>(GameMode::ChineseCheckers)) {
+            controller = std::make_unique<ChineseCheckersController>();
+        } else if (mode == static_cast<int>(GameMode::ChineseCheckers4P)) {
+            controller = std::make_unique<ChineseCheckers4PController>();
         } else {
             controller = std::make_unique<ChessController>();
         }
@@ -75,7 +81,9 @@ EMSCRIPTEN_BINDINGS(chess_checkers_module) {
 
     enum_<GameMode>("GameMode")
         .value("Chess", GameMode::Chess)
-        .value("Checkers", GameMode::Checkers);
+        .value("Checkers", GameMode::Checkers)
+        .value("ChineseCheckers", GameMode::ChineseCheckers)
+        .value("ChineseCheckers4P", GameMode::ChineseCheckers4P);
 
     class_<GameInstance>("GameInstance")
         .constructor<int>()

@@ -21,12 +21,16 @@ enum class PieceType {
 enum class PieceColor {
     None = 0,
     White = 1,
-    Black = 2
+    Black = 2,
+    Red = 3,
+    Yellow = 4
 };
 
 enum class GameMode {
     Chess = 1,
-    Checkers = 2
+    Checkers = 2,
+    ChineseCheckers = 3,
+    ChineseCheckers4P = 4
 };
 
 inline bool isEnemy(PieceColor a, PieceColor b) {

@@ -1,4 +1,6 @@
 #include "src/core/ChessController.cpp"
 #include "src/core/CheckersController.cpp"
+#include "src/core/ChineseCheckersController.cpp"
+#include "src/core/ChineseCheckers4PController.cpp"
 #include "src/ai/MinimaxAI.cpp"
 #include "src/bindings/WebBindings.cpp"

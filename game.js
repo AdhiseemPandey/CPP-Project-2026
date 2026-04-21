@@ -10,6 +10,14 @@ const pieceSymbols = {
     checkers: {
         7: { 1: '⛀', 2: '⛂' }, // Man
         8: { 1: '⛁', 2: '⛃' }  // King
+    },
+    chinesecheckers: {
+        7: { 1: '●', 2: '○', 3: '◆', 4: '■' }, // Piece for White, Black, Red, Yellow
+        8: { 1: '◉', 2: '◎', 3: '◇', 4: '□' }  // King for White, Black, Red, Yellow
+    },
+    chinesecheckers4p: {
+        7: { 1: '●', 2: '○', 3: '◆', 4: '■' }, // Piece for White, Black, Red, Yellow
+        8: { 1: '◉', 2: '◎', 3: '◇', 4: '□' }  // King for White, Black, Red, Yellow
     }
 };
 
@@ -317,7 +325,7 @@ async function initWasm() {
             console.log('WebAssembly module not available, using JavaScript fallback');
             wasmModule = {
                 GameInstance: JSGameInstance,
-                GameMode: { Chess: 'Chess', Checkers: 'Checkers' }
+                GameMode: { Chess: 'Chess', Checkers: 'Checkers', ChineseCheckers: 'ChineseCheckers', ChineseCheckers4P: 'ChineseCheckers4P' }
             };
         }
         setupGame();
@@ -326,14 +334,23 @@ async function initWasm() {
         // Fallback to JavaScript
         wasmModule = {
             GameInstance: JSGameInstance,
-            GameMode: { Chess: 'Chess', Checkers: 'Checkers' }
+            GameMode: { Chess: 'Chess', Checkers: 'Checkers', ChineseCheckers: 'ChineseCheckers', ChineseCheckers4P: 'ChineseCheckers4P' }
         };
         setupGame();
     }
 }
 
 function setupGame() {
-    const mode = currentMode === 'Checkers' ? wasmModule.GameMode.Checkers : wasmModule.GameMode.Chess;
+    let mode;
+    if (currentMode === 'Checkers') {
+        mode = wasmModule.GameMode.Checkers;
+    } else if (currentMode === 'ChineseCheckers') {
+        mode = wasmModule.GameMode.ChineseCheckers;
+    } else if (currentMode === 'ChineseCheckers4P') {
+        mode = wasmModule.GameMode.ChineseCheckers4P;
+    } else {
+        mode = wasmModule.GameMode.Chess;
+    }
     gameInstance = new wasmModule.GameInstance(mode);
     selectedSquare = null;
     validMoves = [];
